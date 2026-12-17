@@ -1,14 +1,40 @@
-GET http://localhost:5221/game
+@baseUrl = http://localhost:5221
 
+### Root
+GET {{baseUrl}}/
 
-# GET http://localhost:5221/home
+### Home
+GET {{baseUrl}}/home
 
+### Get all games
+GET {{baseUrl}}/games
 
+### Get game by id
+GET {{baseUrl}}/games/2
 
+### Create game
+POST {{baseUrl}}/games
+Content-Type: application/json
 
+{
+  "id": 2,
+  "name": "Street Fighter II2",
+  "genre": "Fighting2",
+  "price": 19.99,
+  "releaseDate": "1992-07-15"
+}
 
+### Update game
+PUT {{baseUrl}}/games/1
+Content-Type: application/json
 
+{
+  "id": 1,
+  "name": "Street Fighter II Turbo",
+  "genre": "Fighting",
+  "price": 24.99,
+  "releaseDate": "1993-07-15"
+}
 
-
-
-
+### Delete game
+DELETE {{baseUrl}}/games/1
